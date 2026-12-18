@@ -1,0 +1,38 @@
+h1{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+}
+h2{
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+p{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+h4{
+    text-decoration: underline;
+}
+h3{
+    margin: 20px;
+    padding: 25px;
+}
+h2{
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+}
+#abc{
+    border: 1px dashed gray;
+
+}
+div{
+    border: 2px solid black;
+}

@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grading System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #1e293b;
+            padding: 30px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .error {
+            color: #f87171;
+        }
+
+        .success {
+            color: #4ade80;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Grading System</h1>
+
+        <p>Enter student details to calculate the grade.</p>
+
+        <!-- Student Name -->
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter Student Name"
+        >
+
+        <br>
+
+        <!-- Student Marks -->
+        <input
+            type="number"
+            id="marks"
+            placeholder="Enter Marks (0-100)"
+            min="0"
+            max="100"
+        >
+
+        <br>
+
+        <!-- Calculate Grade Button -->
+        <button onclick="calculateGrade()">
+            Calculate Grade
+        </button>
+
+        <!-- Display Result -->
+        <div id="result"></div>
+
+    </div>
+
+
+    <script>
+
+        function calculateGrade() {
+
+            // 1. Get student name and marks
+
+            let name = document.getElementById("studentName").value.trim();
+
+            let marksInput = document.getElementById("marks").value;
+
+            let marks = Number(marksInput);
+
+            let grade;
+
+
+            // 2. Check whether name is entered
+
+            if (name === "") {
+
+                document.getElementById("result").innerHTML =
+                    "<p class='error'>Please enter the student name.</p>";
+
+                return;
+            }
+
+
+            // 3. Validate marks
+
+            if (marksInput === "" || !Number.isFinite(marks) ||
+                marks < 0 || marks > 100) {
+
+                document.getElementById("result").innerHTML =
+                    "<p class='error'>Invalid Marks! Please enter marks between 0 and 100.</p>";
+
+                return;
+            }
+
+
+            // 4. Use if-else-if-else to calculate grade
+
+            if (marks >= 90) {
+
+                grade = "A+";
+
+            }
+
+            else if (marks >= 80) {
+
+                grade = "A";
+
+            }
+
+            else if (marks >= 70) {
+
+                grade = "B";
+
+            }
+
+            else if (marks >= 60) {
+
+                grade = "C";
+
+            }
+
+            else if (marks >= 40) {
+
+                grade = "D";
+
+            }
+
+            else {
+
+                grade = "F";
+
+            }
+
+
+            // 5. Display student result on webpage
+
+            document.getElementById("result").innerHTML =
+
+                "<h2 class='success'>Result</h2>" +
+                "<p>Student Name: " + name + "</p>" +
+                "<p>Marks Obtained: " + marks + " / 100</p>" +
+                "<p>Grade: " + grade + "</p>";
+
+        }
+
+    </script>
+
+</body>
+</html>

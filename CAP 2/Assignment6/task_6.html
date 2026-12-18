@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8efff;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #bbb;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #172554;
+        }
+
+        #result {
+            margin-top: 20px;
+            line-height: 2;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shopping Store</h1>
+
+        <h2>Billing System</h2>
+
+        <p>Click below to generate your bill.</p>
+
+        <button onclick="generateBill()">
+            Generate Bill
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+
+    <script>
+
+        function generateBill() {
+
+            // Variables and Data Types
+
+            let customerName = prompt("Enter customer name:");
+
+            if (customerName === null || customerName.trim() === "") {
+                alert("Please enter a valid customer name.");
+                return;
+            }
+
+            let purchaseAmount = Number(
+                prompt("Enter purchase amount:")
+            );
+
+            if (!Number.isFinite(purchaseAmount) || purchaseAmount < 0) {
+                alert("Please enter a valid purchase amount.");
+                return;
+            }
+
+            let isPremium = confirm(
+                "Are you a Premium Member?"
+            );
+
+            let discountAmount = 0;
+
+            let finalAmount = purchaseAmount;
+
+            // Other Data Types
+
+            let storeName = "Shopping Store"; // String
+
+            let isValid = true; // Boolean
+
+            let paymentMethod = null; // Null
+
+            let deliveryDate; // Undefined
+
+            let customer = {
+                name: customerName,
+                premium: isPremium
+            }; // Object
+
+            let products = [
+                "Electronics",
+                "Clothing",
+                "Accessories"
+            ]; // Array
+
+            // Comparison Operator
+
+            let isEligible = purchaseAmount >= 2000;
+
+            // Logical Operator
+
+            let eligibleCustomer =
+                isPremium && isEligible;
+
+            // Ternary Operator
+
+            let discountRate = isEligible
+                ? (isPremium ? 0.20 : 0.10)
+                : 0;
+
+            // Arithmetic Operators
+
+            discountAmount = purchaseAmount * discountRate;
+
+            // Assignment Operator
+
+            finalAmount -= discountAmount;
+
+            // Membership Status
+
+            let membershipStatus = isPremium
+                ? "Premium Member"
+                : "Regular Member";
+
+            // Billing Summary
+
+            let summary =
+                "SHOPPING STORE BILL\n\n" +
+                "Customer Name: " + customer.name + "\n" +
+                "Purchase Amount: ₹" + purchaseAmount + "\n" +
+                "Membership: " + membershipStatus + "\n" +
+                "Discount: ₹" + discountAmount + "\n" +
+                "Final Payable: ₹" + finalAmount;
+
+            // Display Alert
+
+            alert(summary);
+
+            // Display Result on Webpage
+
+            document.getElementById("result").innerHTML =
+
+                "<h3>Billing Summary</h3>" +
+
+                "<p>Customer: " + customer.name + "</p>" +
+
+                "<p>Purchase Amount: ₹" +
+                purchaseAmount + "</p>" +
+
+                "<p>Membership: " +
+                membershipStatus + "</p>" +
+
+                "<p>Discount: ₹" +
+                discountAmount + "</p>" +
+
+                "<h3>Final Payable: ₹" +
+                finalAmount + "</h3>";
+
+            console.log(storeName);
+            console.log(isValid);
+            console.log(paymentMethod);
+            console.log(deliveryDate);
+            console.log(customer);
+            console.log(products);
+            console.log(eligibleCustomer);
+        }
+
+    </script>
+
+</body>
+</html>

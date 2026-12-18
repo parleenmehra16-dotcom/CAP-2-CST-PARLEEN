@@ -1,0 +1,114 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #102b50;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* College Logo */
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    list-style: none;
+}
+
+/* Navigation Link Styling */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+    color: #f5c96a;
+    background-color: #24466e;
+    border-radius: 5px;
+}
+
+/* Home Section */
+.home {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.home h1 {
+    color: #102b50;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.home h2 {
+    color: #b88932;
+    margin-bottom: 15px;
+}
+
+.home p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Button */
+button {
+    background-color: #102b50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b88932;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+}

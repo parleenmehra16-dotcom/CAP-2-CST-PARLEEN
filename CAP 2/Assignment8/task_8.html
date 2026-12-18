@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering and Billing System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #101827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background-color: #1e293b;
+            padding: 25px;
+            max-width: 750px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #f59e0b;
+        }
+
+        button {
+            background-color: #f59e0b;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #d97706;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #475569;
+        }
+
+        th {
+            color: #fbbf24;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Online Food Ordering and Billing System</h1>
+
+        <p>Welcome to our restaurant!</p>
+
+        <h2>Food Menu</h2>
+
+        <table>
+            <tr>
+                <th>Item ID</th>
+                <th>Food Name</th>
+                <th>Price</th>
+                <th>Availability</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Pizza</td>
+                <td>₹250</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Burger</td>
+                <td>₹120</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Pasta</td>
+                <td>₹180</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>4</td>
+                <td>Sandwich</td>
+                <td>₹100</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>5</td>
+                <td>French Fries</td>
+                <td>₹150</td>
+                <td>Available</td>
+            </tr>
+        </table>
+
+        <br>
+
+        <button onclick="placeOrder()">Place Your Order</button>
+
+    </div>
+
+
+    <script>
+
+        // 1. Create an array of food objects
+
+        let foodItems = [
+
+            {
+                id: 1,
+                name: "Pizza",
+                price: 250,
+                available: true
+            },
+
+            {
+                id: 2,
+                name: "Burger",
+                price: 120,
+                available: true
+            },
+
+            {
+                id: 3,
+                name: "Pasta",
+                price: 180,
+                available: true
+            },
+
+            {
+                id: 4,
+                name: "Sandwich",
+                price: 100,
+                available: true
+            },
+
+            {
+                id: 5,
+                name: "French Fries",
+                price: 150,
+                available: true
+            }
+
+        ];
+
+
+        // 2. Demonstrate JavaScript data types
+
+        let itemPrice = 250;              // Number
+
+        let customerName = "Rahul";       // String
+
+        let isAvailable = true;           // Boolean
+
+        let orderDetails = null;          // Null
+
+        let deliveryTime;                 // Undefined
+
+        let restaurant = {                // Object
+            name: "Food Corner",
+            location: "India"
+        };
+
+        let menu = ["Pizza", "Burger", "Pasta"];  // Array
+
+
+        // 3 to 14. Main ordering function
+
+        function placeOrder() {
+
+            // 3. Accept customer name and quantity
+
+            let name = prompt("Enter your name:");
+
+            if (name === null || name.trim() === "") {
+                alert("Please enter a valid customer name.");
+                return;
+            }
+
+            let quantity = Number(prompt("Enter quantity:"));
+
+            if (!Number.isInteger(quantity) || quantity <= 0) {
+                alert("Please enter a valid positive quantity.");
+                return;
+            }
+
+
+            // 4. Ask whether customer is a registered member
+
+            let isMember = confirm("Are you a registered member?");
+
+
+            // 5. Find food item using Item ID
+
+            let itemID = Number(prompt(
+                "Enter Food Item ID:\n1. Pizza\n2. Burger\n3. Pasta\n4. Sandwich\n5. French Fries"
+            ));
+
+            let selectedItem = foodItems.find(function(item) {
+                return item.id === itemID;
+            });
+
+            if (selectedItem === undefined) {
+                alert("Invalid Food Item ID.");
+                return;
+            }
+
+
+            // Check food availability
+
+            if (selectedItem.available === false) {
+                alert("Sorry! This food item is not available.");
+                return;
+            }
+
+
+            // 6. Use map() to get food names
+
+            let foodNames = foodItems.map(function(item) {
+                return item.name;
+            });
+
+            console.log("Food Item Names:");
+            console.log(foodNames);
+
+
+            // 7. Use filter() for items below ₹200
+
+            let cheapItems = foodItems.filter(function(item) {
+                return item.price < 200;
+            });
+
+            console.log("Food Items Below ₹200:");
+            console.log(cheapItems);
+
+
+            // 8. Use forEach() to display names and prices
+
+            console.log("Available Food Items:");
+
+            foodItems.forEach(function(item) {
+                if (item.available === true) {
+                    console.log(item.name + " - ₹" + item.price);
+                }
+            });
+
+
+            // 9. Use reduce() to calculate total menu value
+
+            let totalMenuValue = foodItems.reduce(function(total, item) {
+                return total + item.price;
+            }, 0);
+
+            console.log("Total Value of All Food Items:");
+            console.log("₹" + totalMenuValue);
+
+
+            // 10. Arithmetic and assignment operators
+
+            let totalAmount = selectedItem.price * quantity;
+
+            let bill = totalAmount;
+
+            bill += 0;
+
+
+            // 11. Comparison and logical operators
+
+            let eligible = (isMember === true && totalAmount >= 500);
+
+            let nonMemberEligible = (isMember === false && totalAmount >= 500);
+
+            console.log("Registered Member:", isMember);
+            console.log("Order Amount:", totalAmount);
+            console.log("Member Discount Eligible:", eligible);
+            console.log("Non-Member Discount Eligible:", nonMemberEligible);
+
+
+            // 12. Conditional (ternary) operator
+
+            let discount = totalAmount >= 500
+                ? (isMember ? totalAmount * 0.15 : totalAmount * 0.05)
+                : 0;
+
+
+            // Calculate final payable amount
+
+            bill -= discount;
+
+
+            // 13. Final billing summary using alert()
+
+            let summary =
+                "ONLINE FOOD ORDER BILL\n\n" +
+                "Customer Name: " + name + "\n" +
+                "Food Item: " + selectedItem.name + "\n" +
+                "Quantity: " + quantity + "\n" +
+                "Price Per Item: ₹" + selectedItem.price + "\n" +
+                "Total Amount: ₹" + totalAmount + "\n" +
+                "Discount: ₹" + discount.toFixed(2) + "\n" +
+                "Final Payable Amount: ₹" + bill.toFixed(2);
+
+            alert(summary);
+
+
+            // 14. Display billing details in console
+
+            console.log("FINAL BILL SUMMARY");
+            console.log("Customer Name:", name);
+            console.log("Food Item:", selectedItem.name);
+            console.log("Quantity:", quantity);
+            console.log("Total Amount: ₹" + totalAmount);
+            console.log("Discount: ₹" + discount.toFixed(2));
+            console.log("Final Payable Amount: ₹" + bill.toFixed(2));
+
+        }
+
+    </script>
+
+</body>
+</html>

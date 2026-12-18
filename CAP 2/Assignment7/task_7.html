@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Student Record Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .container {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>University Student Record Management System</h1>
+
+        <p>Student records are processed using JavaScript Array Methods.</p>
+
+        <button onclick="showRecords()">Show Student Records</button>
+
+        <p>Open the browser console using F12 to see the results.</p>
+
+    </div>
+
+    <script>
+
+        // 1. Create an array of five student objects
+
+        let students = [
+            {
+                id: 1,
+                name: "Nirmal kaur",
+                marks: 98,
+                attendance: 90
+            },
+
+            {
+                id: 2,
+                name: "Riya",
+                marks: 92,
+                attendance: 95
+            },
+
+            {
+                id: 3,
+                name: "Karan",
+                marks: 75,
+                attendance: 85
+            },
+
+            {
+                id: 4,
+                name: "Simran",
+                marks: 55,
+                attendance: 70
+            },
+
+            {
+                id: 5,
+                name: "Arjun",
+                marks: 68,
+                attendance: 80
+            }
+        ];
+
+
+        function showRecords() {
+
+            console.clear();
+
+            console.log("UNIVERSITY STUDENT RECORD MANAGEMENT SYSTEM");
+
+            // 2. Find student with ID 3
+
+            let student = students.find(function(s) {
+                return s.id === 3;
+            });
+
+            console.log("Student with ID 3:");
+            console.log(student);
+
+
+            // 3. Get all student names using map()
+
+            let names = students.map(function(s) {
+                return s.name;
+            });
+
+            console.log("All Student Names:");
+            console.log(names);
+
+
+            // 4. Filter students scoring 60 or more
+
+            let passedStudents = students.filter(function(s) {
+                return s.marks >= 60;
+            });
+
+            console.log("Students Scoring 60 or More:");
+            console.log(passedStudents);
+
+
+            // 5. Display student names and marks using forEach()
+
+            console.log("Student Names and Marks:");
+
+            students.forEach(function(s) {
+                console.log(s.name + " - " + s.marks);
+            });
+
+
+            // 6. Calculate total marks using reduce()
+
+            let totalMarks = students.reduce(function(total, s) {
+                return total + s.marks;
+            }, 0);
+
+            console.log("Total Marks:");
+            console.log(totalMarks);
+
+
+            // 7. Calculate average marks
+
+            let averageMarks = totalMarks / students.length;
+
+            console.log("Average Marks:");
+            console.log(averageMarks);
+
+        }
+
+    </script>
+
+</body>
+</html>
